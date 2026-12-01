@@ -62,6 +62,7 @@ class StudentSearchResultsAndAnswer(BaseModel):
 
 
 class Chunk(MinimalSource):
+    """A source with its text, as stored in the index."""
 
     text: str
 

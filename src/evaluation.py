@@ -1,6 +1,8 @@
-from src.models import (MinimalSource, RagDataset, StudentSearchResults,
-                        AnsweredQuestion)
+"""Recall@k evaluation of search results."""
 import json
+
+from .models import (AnsweredQuestion, MinimalSource, RagDataset,
+                     StudentSearchResults)
 
 IOU_THRESHOLD = 0.05
 KS = (1, 3, 5, 10)
@@ -84,5 +86,4 @@ def evaluate(result_path: str, dataset_path: str) -> dict[int, float]:
     if not pairs:
         raise ValueError("no question of the results matches the dataset")
     return {k: sum(recall(retrieved, expected, k)
-                   for retrieved, expected in pairs) / len(pairs)
-            for k in (1, 3, 5, 10)}
+                   for retrieved, expected in pairs) / len(pairs) for k in KS}

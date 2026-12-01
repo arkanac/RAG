@@ -1,7 +1,10 @@
+"""Corpus chunking with LangChain splitters."""
 from pathlib import Path
+
 from langchain_text_splitters import Language, RecursiveCharacterTextSplitter
-from src.models import Chunk
 from tqdm import tqdm
+
+from .models import Chunk
 
 CODE_DIRS = {"vllm"}
 DOC_DIRS = {"docs"}

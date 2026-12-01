@@ -14,6 +14,10 @@ run:
 debug:
 	uv run python -m pdb -m src $(ARGS)
 
+clean:
+	rm -rf .mypy_cache .pytest_cache
+	find . -name __pycache__ -type d -prune -exec rm -rf {} +
+
 lint:
 	uv run flake8 .
 	uv run mypy . --warn-return-any --warn-unused-ignores --ignore-missing-imports --disallow-untyped-defs --check-untyped-defs

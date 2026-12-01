@@ -1,27 +1,30 @@
-import bm25s
-from pathlib import Path
+"""Retrieval of the chunks relevant to a question: BM25, semantic, hybrid."""
 import json
+from pathlib import Path
+
+import bm25s
 from tqdm import tqdm
-from src.models import (Chunk, MinimalSource, RagDataset, MinimalSearchResults,
-                        StudentSearchResults)
+
 from .embedding import SemanticIndex
+from .models import (Chunk, MinimalSearchResults, MinimalSource, RagDataset,
+                     StudentSearchResults)
 
 RRF_K = 60
 RRF_CANDIDATES = 50
 
 
 class Retriever:
+    """Search the saved index with BM25, semantic or hybrid retrieval."""
+
     def __init__(self, processed_dir: str) -> None:
+        """Load the BM25 index and the chunks from processed_dir."""
         if not (Path(processed_dir) / "bm25").is_dir():
             raise ValueError(f"no index found in {processed_dir}, "
                              "run the 'index' command first")
         self.bm25 = bm25s.BM25.load(Path(processed_dir) / "bm25")
-        self.chunks = []
-        with open(Path(processed_dir) / "chunks.json", "r", encoding="utf-8"
-                  ) as f:
-            chunk_list: list[dict] = json.load(f)
-            self.chunks += [Chunk.model_validate(chunk) for chunk
-                            in chunk_list]
+        with open(Path(processed_dir) / "chunks.json", encoding="utf-8") as f:
+            self.chunks: list[Chunk] = [Chunk.model_validate(chunk)
+                                        for chunk in json.load(f)]
         self.processed_dir = processed_dir
         self.semantic: SemanticIndex | None = None
 

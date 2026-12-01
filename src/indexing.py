@@ -1,8 +1,11 @@
-from pathlib import Path
-from src.models import Chunk
-from .embedding import EMBEDDING_MODEL, SemanticIndex
-import bm25s
+"""BM25 and semantic index construction."""
 import json
+from pathlib import Path
+
+import bm25s
+
+from .embedding import EMBEDDING_MODEL, SemanticIndex
+from .models import Chunk
 
 
 class Indexer:
