@@ -95,7 +95,7 @@ Optional flags:
 | `make install` | `uv sync`, then the CUDA build of PyTorch if an NVIDIA GPU is found |
 | `make run ARGS="..."` | Run the CLI |
 | `make debug ARGS="..."` | Run the CLI under `pdb` |
-| `make clean` | Remove `pycache`, `.mypy_cache` and `.pytest_cache` |`
+| `make clean` | Remove `__pycache__`, `.mypy_cache` and `.pytest_cache` |
 | `make lint` / `make lint-strict` | `flake8` + `mypy` |
 
 ## Example usage
