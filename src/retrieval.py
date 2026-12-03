@@ -40,7 +40,7 @@ class Retriever:
     def _bm25_ids(self, query: str, k: int) -> list[int]:
         """Return the ids of the k best chunks according to BM25."""
         tokens = bm25s.tokenize(query, stopwords="en", show_progress=False)
-        results, _ = self.bm25.retrieve(tokens, k=k)
+        results, _ = self.bm25.retrieve(tokens, k=k, show_progress=False)
         return [int(i) for i in results[0]]
 
     def search(self, query: str, k: int,

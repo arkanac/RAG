@@ -95,7 +95,7 @@ Optional flags:
 | `make install` | `uv sync`, then the CUDA build of PyTorch if an NVIDIA GPU is found |
 | `make run ARGS="..."` | Run the CLI |
 | `make debug ARGS="..."` | Run the CLI under `pdb` |
-| `make clean` | Remove `__pycache__` and `.mypy_cache` |
+| `make clean` | Remove `pycache`, `.mypy_cache` and `.pytest_cache` |`
 | `make lint` / `make lint-strict` | `flake8` + `mypy` |
 
 ## Example usage
@@ -118,7 +118,7 @@ uv run python -m src search_dataset \
 uv run python -m src evaluate \
   --student_search_results_path data/output/search_results/UnansweredQuestions/dataset_docs_public.json \
   --dataset_path data/datasets/AnsweredQuestions/dataset_docs_public.json
-# Recall@5: 0.870 (87.0%)
+# Recall@k table: k=5 -> 0.870 (87.0%)
 
 uv run python -m src answer_dataset \
   --student_search_results_path data/output/search_results/UnansweredQuestions/dataset_docs_public.json \
