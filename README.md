@@ -436,26 +436,39 @@ questions takes about 3 seconds.
 
 ### 5. Local HTTP API
 
-```bash
-uv run python -m src api --port 8000 --processed_dir data/processed
-```
+Built with FastAPI and served by uvicorn on `127.0.0.1` (local only). The
+index is loaded once at startup; Qwen is loaded on the first `/answer` call
+only, on CPU, so the server starts fast and `/search` never waits for it.
+Invalid parameters return a 400 or 422 error, never a traceback.
 
 | Route | Parameters | Returns |
 |---|---|---|
-| `GET /health` | none | status, number of indexed chunks, whether Qwen is loaded |
+| `GET /health` | none | `status`, number of indexed chunks, whether Qwen is loaded |
 | `GET /search` | `query`, `k` (default 10) | `MinimalSearchResults` |
 | `GET /answer` | `query`, `k` (default 5) | `MinimalAnswer` |
 
-Built with FastAPI and served by uvicorn on `127.0.0.1`. The index is loaded
-once at startup; Qwen is loaded on the first `/answer` call only, on CPU, so
-the server starts fast and `/search` never waits for it. Invalid parameters
-return a 400 or 422 error, never a traceback. An interactive page is
-generated at `http://127.0.0.1:8000/docs`, and any HTTP client can drive the
-system:
+#### Running the API
+
+The index must exist first (`uv run python -m src index`). Start the server
+and keep this terminal open (stop it with `Ctrl+C`):
 
 ```bash
+uv run python -m src api                                # http://127.0.0.1:8000
+uv run python -m src api --port 8001                    # another port
+uv run python -m src api --processed_dir data/processed # another index
+```
+
+#### Querying it (from a second terminal)
+
+```bash
+# Server state
+curl "http://127.0.0.1:8000/health"
+
+# Retrieval only: top-k sources
 curl "http://127.0.0.1:8000/search?query=lora%20adapter&k=3"
 ```
+
+#
 
 ## Resources
 
