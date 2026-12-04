@@ -466,9 +466,21 @@ curl "http://127.0.0.1:8000/health"
 
 # Retrieval only: top-k sources
 curl "http://127.0.0.1:8000/search?query=lora%20adapter&k=3"
+
+# Retrieval + answer generation on CPU
+# The first call loads Qwen and is slower; the next ones reuse it.
+curl "http://127.0.0.1:8000/answer?query=What%20HTTP%20endpoint%20loads%20a%20LoRA%20adapter&k=5"
+
+# Invalid k: HTTP 400 with a clear message, no crash
+curl -i "http://127.0.0.1:8000/search?query=lora&k=0"
 ```
 
-#
+Spaces in a URL are written `%20`.
+
+#### Interactive documentation
+
+Open `http://127.0.0.1:8000/docs` in a browser: every route can be tried
+from the page (**Try it out** → fill `query` and `k` → **Execute**).
 
 ## Resources
 
